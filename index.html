@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Toño y sus Historias | Relatos que dejan huella</title>
+  <title>Toño y sus Historias | Relatos reales que dejan huella</title>
+  <meta name="description" content="Historias reales, anécdotas de vida y relatos que dejan huella contados por Toño. Síguenos en Instagram, TikTok y Facebook.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #140d08;
       --bg-card: #21160e;
+      --bg-card-hover: #2a1c12;
       --gold: #f7b538;
+      --gold-soft: rgba(247, 181, 56, 0.14);
       --red: #d9232e;
       --text-main: #ffffff;
       --text-muted: #d6c7b8;
-      --border: rgba(247, 181, 56, 0.22);
+      --border: rgba(247, 181, 56, 0.24);
     }
 
     * {
@@ -24,27 +27,32 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Poppins', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at top center, rgba(247, 181, 56, 0.08), transparent 45%);
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .container {
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 16px 60px;
+      padding: 24px 16px 64px;
     }
 
     /* Banner Principal */
     .hero-banner {
       width: 100%;
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
       border: 1px solid var(--border);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
       background-color: #1c120b;
     }
 
@@ -54,18 +62,42 @@
       display: block;
     }
 
-    /* Barra de Redes Sociales */
+    /* Barra Principal de Redes Sociales */
     .social-section {
       text-align: center;
-      margin: 32px 0 48px;
+      margin: 30px 0 52px;
+      padding: 28px 20px;
+      background: linear-gradient(180deg, rgba(33, 22, 14, 0.9), rgba(20, 13, 8, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
     }
 
     .social-section h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 16px;
-      letter-spacing: 0.3px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .social-section p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 620px;
+      margin: 0 auto 22px;
     }
 
     .social-buttons {
@@ -79,7 +111,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 13px 24px;
+      padding: 14px 26px;
       border-radius: 50px;
       text-decoration: none;
       color: #ffffff;
@@ -90,7 +122,7 @@
 
     .btn-social:hover {
       transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
     }
 
     .btn-social svg {
@@ -113,26 +145,211 @@
       background: #1877f2;
     }
 
-    /* Sección de Videos */
-    .videos-header {
+    /* Encabezados de Sección */
+    .section-header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 30px;
     }
 
-    .videos-header h2 {
-      font-size: 1.85rem;
+    .section-header h2 {
+      font-size: 1.9rem;
       font-weight: 800;
       color: var(--text-main);
+      line-height: 1.25;
     }
 
-    .videos-header h2 span {
+    .section-header h2 span {
       color: var(--gold);
     }
 
-    .videos-header p {
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 660px;
+      margin: 8px auto 0;
+    }
+
+    /* Sección: ¿Qué es Toño y sus Historias? */
+    .about-section {
+      margin-bottom: 56px;
+    }
+
+    .about-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      position: relative;
+    }
+
+    .about-quote {
+      font-size: 1.12rem;
+      color: var(--text-main);
+      font-weight: 500;
+      border-left: 4px solid var(--gold);
+      padding-left: 18px;
+      margin-bottom: 20px;
+    }
+
+    .about-text {
       color: var(--text-muted);
       font-size: 0.98rem;
-      margin-top: 6px;
+      margin-bottom: 26px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .pillar-item {
+      background: rgba(20, 13, 8, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .pillar-item strong {
+      display: block;
+      color: var(--gold);
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+    }
+
+    .pillar-item span {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      display: block;
+    }
+
+    /* Sección: Historias Destacadas (Escritos) */
+    .stories-section {
+      margin-bottom: 56px;
+    }
+
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .story-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .story-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+    }
+
+    .story-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .story-card h3 {
+      font-size: 1.2rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .story-excerpt {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+    }
+
+    .story-hook {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .story-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      background: rgba(247, 181, 56, 0.14);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .story-link:hover {
+      background: var(--gold);
+      color: #140d08;
+    }
+
+    /* Sección: Qué encuentras en cada red */
+    .channels-section {
+      margin-bottom: 56px;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .channel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: left;
+    }
+
+    .channel-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .channel-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .channel-cta {
+      color: var(--gold);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    .channel-cta:hover {
+      text-decoration: underline;
+    }
+
+    /* Sección de Videos */
+    .videos-section {
+      margin-bottom: 56px;
     }
 
     .video-grid {
@@ -144,7 +361,7 @@
     .video-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -167,13 +384,15 @@
     }
 
     .video-info {
-      padding: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .video-info h3 {
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       color: var(--gold);
-      margin-bottom: 6px;
     }
 
     .video-info p {
@@ -181,9 +400,36 @@
       color: var(--text-muted);
     }
 
+    /* Banner Final de Comunidad */
+    .cta-footer-box {
+      background: linear-gradient(135deg, #2a190d 0%, #1a1008 100%);
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .cta-footer-box h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .cta-footer-box h2 span {
+      color: var(--gold);
+    }
+
+    .cta-footer-box p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+      font-size: 0.96rem;
+    }
+
     footer {
       text-align: center;
-      margin-top: 56px;
+      margin-top: 44px;
       padding-top: 20px;
       border-top: 1px solid var(--border);
       color: var(--text-muted);
@@ -194,6 +440,14 @@
       .btn-social {
         width: 100%;
         justify-content: center;
+      }
+
+      .about-box {
+        padding: 24px 18px;
+      }
+
+      .section-header h2 {
+        font-size: 1.6rem;
       }
     }
   </style>
@@ -206,84 +460,218 @@
       <img src="925375612_1175175678292809_5556455022995505360_n.jpg" alt="Toño y sus Historias - Historias reales, anécdotas y relatos que dejan huella">
     </header>
 
-    <!-- Botones de Redes Sociales -->
-    <section class="social-section" aria-label="Redes sociales">
-      <h2>Síguenos en nuestras redes oficiales</h2>
+    <!-- Barra Principal de Redes Sociales -->
+    <section class="social-section" aria-label="Redes sociales oficiales">
+      <span class="badge-pill">Comunidad Oficial</span>
+      <h2>Únete a la familia de Toño y sus Historias</h2>
+      <p>Entra a nuestros perfiles, mira las anécdotas completas, comenta tu opinión y no te pierdas ningún relato nuevo.</p>
       <div class="social-buttons">
         <!-- INSTAGRAM -->
         <a href="https://www.instagram.com/tonoysushistorias" target="_blank" rel="noopener noreferrer" class="btn-social btn-instagram">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          Instagram
+          Seguir en Instagram
         </a>
 
         <!-- TIKTOK -->
         <a href="https://www.tiktok.com/@tonoysushistorias" target="_blank" rel="noopener noreferrer" class="btn-social btn-tiktok">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-          TikTok
+          Seguir en TikTok
         </a>
 
         <!-- FACEBOOK -->
         <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="btn-social btn-facebook">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
-          Facebook
+          Seguir en Facebook
         </a>
       </div>
     </section>
 
+    <!-- Sección: ¿De qué trata la página? -->
+    <section class="about-section" aria-label="Sobre Toño y sus Historias">
+      <div class="section-header">
+        <h2>¿Qué es <span>Toño y sus Historias</span>?</h2>
+        <p>Más que videos, es un espacio donde la palabra tiene valor y cada anécdota deja una enseñanza para la vida.</p>
+      </div>
+
+      <div class="about-box">
+        <p class="about-quote">
+          "Las mejores lecciones no siempre están en los libros; están en las vivencias de la gente real, en las decisiones difíciles, en el humor del día a día y en los recuerdos que nunca se borran."
+        </p>
+        <p class="about-text">
+          <strong>Toño y sus Historias</strong> nace para rescatar el arte de contar buenas historias con autenticidad, cercanía y sabor a tierra. Aquí compartimos relatos vividos en carne propia, anécdotas curiosas del campo y la ciudad, reflexiones sobre la familia, el trabajo duro y esos momentos inesperados que te hacen pensar o soltar una buena risa.
+        </p>
+
+        <div class="pillars-grid">
+          <div class="pillar-item">
+            <strong>100% Relatos Reales</strong>
+            <span>Nada inventado ni actuado: vivencias auténticas contadas de frente y con el corazón.</span>
+          </div>
+          <div class="pillar-item">
+            <strong>Enseñanza y Humor</strong>
+            <span>Historias que entretienen desde el primer segundo y siempre dejan un mensaje útil.</span>
+          </div>
+          <div class="pillar-item">
+            <strong>Comunidad Activa</strong>
+            <span>Un punto de encuentro en redes donde cada seguidor comparte su propia experiencia.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección: Historias Destacadas (Escritos) -->
+    <section class="stories-section" aria-label="Historias destacadas">
+      <div class="section-header">
+        <h2>Historias <span>Destacadas</span></h2>
+        <p>Lee un adelanto de los relatos que más han dado de qué hablar y descubre el final en nuestras redes.</p>
+      </div>
+
+      <div class="stories-grid">
+        <!-- Escrito 1 -->
+        <article class="story-card">
+          <div>
+            <span class="story-tag">Relato #01 • Vida y Esfuerzo</span>
+            <h3>El día que una decisión cambió todo el camino</h3>
+            <p class="story-excerpt">
+              Cuando uno cree que todo está perdido y toca empezar desde cero con lo poco que hay en el bolsillo, aparece una prueba que mide de qué está hecho realmente...
+            </p>
+          </div>
+          <div>
+            <p class="story-hook">¿Cómo terminó esta historia? Mira el relato completo:</p>
+            <a href="https://www.instagram.com/tonoysushistorias" target="_blank" rel="noopener noreferrer" class="story-link">
+              Ver desenlace en Instagram →
+            </a>
+          </div>
+        </article>
+
+        <!-- Escrito 2 -->
+        <article class="story-card">
+          <div>
+            <span class="story-tag">Relato #02 • Anécdota Viral</span>
+            <h3>Lo que nadie te cuenta cuando confías demasiado</h3>
+            <p class="story-excerpt">
+              Hay amistades que parecen de hierro hasta que llega el momento de demostrar lealtad. Esta anécdota dejó a cientos de personas comentando su propia experiencia...
+            </p>
+          </div>
+          <div>
+            <p class="story-hook">Únete al debate y mira el video en TikTok:</p>
+            <a href="https://www.tiktok.com/@tonoysushistorias" target="_blank" rel="noopener noreferrer" class="story-link">
+              Ver historia en TikTok →
+            </a>
+          </div>
+        </article>
+
+        <!-- Escrito 3 -->
+        <article class="story-card">
+          <div>
+            <span class="story-tag">Relato #03 • Sabiduría Popular</span>
+            <h3>El consejo de los viejos que hoy vale oro</h3>
+            <p class="story-excerpt">
+              Antes no había tanta tecnología, pero sobraba palabra y respeto. Recordando una tarde en el corredor, salió esta reflexión que todo joven debería escuchar hoy...
+            </p>
+          </div>
+          <div>
+            <p class="story-hook">Lee los comentarios y mira el video completo:</p>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="story-link">
+              Seguir leyendo en Facebook →
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección: ¿Por qué seguirnos en cada red? -->
+    <section class="channels-section" aria-label="Contenido por red social">
+      <div class="section-header">
+        <h2>¿Qué encuentras en <span>cada perfil</span>?</h2>
+        <p>Cada red tiene su propio estilo. Pásate por las tres para no perderte ni una sola historia.</p>
+      </div>
+
+      <div class="channels-grid">
+        <div class="channel-card">
+          <h3>📸 En Instagram</h3>
+          <p>Reels dinámicos con los mejores momentos, fotos del detrás de cámaras, frases destacadas y contacto directo con Toño.</p>
+          <a href="https://www.instagram.com/tonoysushistorias" target="_blank" rel="noopener noreferrer" class="channel-cta">Ir a chismosear Instagram →</a>
+        </div>
+
+        <div class="channel-card">
+          <h3>🎵 En TikTok</h3>
+          <p>Las anécdotas más virales, historias cortas que te atrapan en segundos y respuestas en video a los comentarios de los seguidores.</p>
+          <a href="https://www.tiktok.com/@tonoysushistorias" target="_blank" rel="noopener noreferrer" class="channel-cta">Ver videos en TikTok →</a>
+        </div>
+
+        <div class="channel-card">
+          <h3>📘 En Facebook</h3>
+          <p>Los relatos completos sin recortes, publicaciones escritas para reflexionar y una comunidad que comparte sus propias vivencias.</p>
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="channel-cta">Unirse en Facebook →</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Galería de Videos -->
-    <section aria-label="Videos destacados">
-      <div class="videos-header">
+    <section class="videos-section" aria-label="Videos destacados">
+      <div class="section-header">
         <h2>Historias en <span>Video</span></h2>
-        <p>Anécdotas reales contadas desde el corazón</p>
+        <p>Dale play y escucha de viva voz los relatos que están conectando con miles de personas.</p>
       </div>
 
       <div class="video-grid">
         <!-- VIDEO 1 -->
         <article class="video-card">
           <div class="video-wrapper">
-            <video controls playsinline preload="metadata" poster="925375612_1175175678292809_5556455022995505360_n.jpg">
+            <video controls playsinline preload="none" poster="925375612_1175175678292809_5556455022995505360_n.jpg">
               <source src="video1.mp4" type="video/mp4">
               Tu navegador no soporta la reproducción de video.
             </video>
           </div>
           <div class="video-info">
             <h3>Historia #1: Relatos del campo</h3>
-            <p>Una anécdota inolvidable que deja enseñanza.</p>
+            <p>Una anécdota inolvidable que deja enseñanza para toda la vida.</p>
           </div>
         </article>
 
         <!-- VIDEO 2 -->
         <article class="video-card">
           <div class="video-wrapper">
-            <video controls playsinline preload="metadata" poster="925375612_1175175678292809_5556455022995505360_n.jpg">
+            <video controls playsinline preload="none" poster="925375612_1175175678292809_5556455022995505360_n.jpg">
               <source src="video2.mp4" type="video/mp4">
               Tu navegador no soporta la reproducción de video.
             </video>
           </div>
           <div class="video-info">
             <h3>Historia #2: Memorias que marcan</h3>
-            <p>Vivencias reales contadas por Toño.</p>
+            <p>Vivencias reales contadas con la autenticidad de Toño.</p>
           </div>
         </article>
 
         <!-- VIDEO 3 -->
         <article class="video-card">
           <div class="video-wrapper">
-            <video controls playsinline preload="metadata" poster="925375612_1175175678292809_5556455022995505360_n.jpg">
+            <video controls playsinline preload="none" poster="925375612_1175175678292809_5556455022995505360_n.jpg">
               <source src="video3.mp4" type="video/mp4">
               Tu navegador no soporta la reproducción de video.
             </video>
           </div>
           <div class="video-info">
             <h3>Historia #3: Consejos de vida</h3>
-            <p>Reflexiones directas para compartir en familia.</p>
+            <p>Reflexiones directas para compartir en familia y con amigos.</p>
           </div>
         </article>
       </div>
     </section>
 
+    <!-- Llamada a la Acción Final -->
+    <section class="cta-footer-box" aria-label="Síguenos ahora">
+      <h2>¿Te gustan las <span>buenas historias</span>?</h2>
+      <p>Apoya este proyecto siguiéndonos hoy mismo en nuestras redes sociales. Cada nuevo seguidor nos ayuda a seguir compartiendo más relatos reales.</p>
+      <div class="social-buttons">
+        <a href="https://www.instagram.com/tonoysushistorias" target="_blank" rel="noopener noreferrer" class="btn-social btn-instagram">Instagram</a>
+        <a href="https://www.tiktok.com/@tonoysushistorias" target="_blank" rel="noopener noreferrer" class="btn-social btn-tiktok">TikTok</a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="btn-social btn-facebook">Facebook</a>
+      </div>
+    </section>
+
     <footer>
-      <p>© 2026 Toño y sus Historias. Todos los derechos reservados.</p>
+      <p>© 2026 Toño y sus Historias • Historias reales, anécdotas y relatos que dejan huella.</p>
     </footer>
   </main>
 
