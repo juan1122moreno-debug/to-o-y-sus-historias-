@@ -1,1179 +1,291 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toño y sus Historias | Reflexiones, Fe e Historias que Inspiran</title>
-  <meta name="description" content="Únete a una comunidad de más de 39.000 personas. Historias reales, reflexiones diarias, mensajes de fe y bendiciones para alegrar tu día." />
-
-  <!-- =====================================================================
-       ETIQUETAS OPEN GRAPH (VISTA PREVIA AL COMPARTIR EN WHATSAPP Y FACEBOOK)
-       Cuando subas la web a tu dominio (ej. tonoysushistorias.com), reemplaza
-       la URL de og:image por la ruta real de tu foto de portada.
-       ===================================================================== -->
-  <meta property="og:title" content="Toño y sus Historias • +39.000 Seguidores" />
-  <meta property="og:description" content="Historias que llegan al alma y reflexiones diarias para bendecir tu día. ¡Síguenos en Facebook!" />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="es_CO" />
-
-  <!-- Google Fonts: Playfair Display (títulos editoriales) + Plus Jakarta Sans (lectura limpia) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Configuración personalizada de Tailwind -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FAF8F5',
-            sand: '#EFECE6',
-            ink: '#1E293B',
-            amberwarm: '#D97706',
-            amberdeep: '#B45309',
-            fbblue: '#1877F2',
-            fbbluehover: '#166FE5',
-            wagreen: '#25D366',
-            wagreenhover: '#1EBE5D',
-            night: '#0F172A'
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
-          },
-          boxShadow: {
-            editorial: '0 20px 45px -15px rgba(30, 41, 59, 0.08)',
-            goldglow: '0 15px 35px -10px rgba(217, 119, 6, 0.22)'
-          }
-        }
-      }
-    };
-  </script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toño y sus Historias | Relatos que dejan huella</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* Estilos base y texturas sutiles de papel literario */
+    :root {
+      --bg-dark: #140d08;
+      --bg-card: #21160e;
+      --gold: #f7b538;
+      --red: #d9232e;
+      --text-main: #ffffff;
+      --text-muted: #d6c7b8;
+      --border: rgba(247, 181, 56, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background-color: #FAF8F5;
-      color: #1E293B;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
     }
 
-    /* Fondo radial cálido en la cabecera */
-    .hero-backdrop {
-      background-image:
-        radial-gradient(circle at 85% 15%, rgba(217, 119, 6, 0.09) 0%, transparent 45%),
-        radial-gradient(circle at 10% 70%, rgba(24, 119, 242, 0.05) 0%, transparent 40%);
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
     }
 
-    /* Líneas sutiles tipo hoja de cuaderno / postal en la tarjeta de reflexión */
-    .postcard-pattern {
-      background-color: #FFFFFF;
-      background-image: radial-gradient(#E5DFD3 0.85px, transparent 0.85px);
-      background-size: 20px 20px;
+    /* Banner Principal */
+    .hero-banner {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+      background-color: #1c120b;
     }
 
-    /* Animación suave de aparición al hacer scroll */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .hero-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
-    /* Transición al cambiar de reflexión */
-    .quote-fade {
-      transition: opacity 0.28s ease, transform 0.28s ease;
-    }
-    .quote-fade.changing {
-      opacity: 0;
-      transform: translateY(6px);
+    /* Barra de Redes Sociales */
+    .social-section {
+      text-align: center;
+      margin: 32px 0 48px;
     }
 
-    /* Animación flotante sutil para la insignia de seguidores */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
+    .social-section h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 16px;
+      letter-spacing: 0.3px;
     }
-    .animate-float {
-      animation: floatSlow 4s ease-in-out infinite;
+
+    .social-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-social:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-social svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .btn-instagram {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+
+    .btn-tiktok {
+      background: #000000;
+      border: 1px solid #25f4ee;
+      box-shadow: -2px 0 0 #25f4ee, 2px 0 0 #fe2c55;
+    }
+
+    .btn-facebook {
+      background: #1877f2;
+    }
+
+    /* Sección de Videos */
+    .videos-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .videos-header h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .videos-header h2 span {
+      color: var(--gold);
+    }
+
+    .videos-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-top: 6px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .video-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #0b0704;
+    }
+
+    .video-wrapper video,
+    .video-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-info {
+      padding: 16px;
+    }
+
+    .video-info h3 {
+      font-size: 1.05rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .video-info p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .btn-social {
+        width: 100%;
+        justify-content: center;
+      }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-200 selection:text-ink pb-20 md:pb-0">
+<body>
 
-  <!-- =====================================================================
-       1. BARRA DE NAVEGACIÓN SUPERIOR (STICKY)
-       ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sand transition-all">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <!-- Isotipo SVG de libros abiertos + Nombre de la marca -->
-      <a href="#inicio" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-100/80 border border-amber-300/70 flex items-center justify-center text-amberwarm shadow-sm group-hover:scale-105 transition-transform">
-          <!-- Isotipo SVG: Libros abiertos con destello cálido -->
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" fill="rgba(217,119,6,0.12)"/>
-            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" fill="rgba(217,119,6,0.12)"/>
-            <path d="M12 2v2"/>
-            <path d="M9.5 3.5l1 1"/>
-            <path d="M14.5 3.5l-1 1"/>
-          </svg>
-        </div>
-        <div class="flex flex-col">
-          <span class="font-serif font-bold text-lg sm:text-xl tracking-tight text-ink leading-none">
-            Toño y sus Historias
-          </span>
-          <span class="text-[11px] sm:text-xs font-medium text-amberdeep mt-0.5">
-            Fe, relatos y bendiciones
-          </span>
-        </div>
-      </a>
+  <main class="container">
+    <!-- Imagen Principal -->
+    <header class="hero-banner">
+      <img src="banner.jpg" alt="Toño y sus Historias - Historias reales, anécdotas y relatos que dejan huella">
+    </header>
 
-      <!-- Enlaces rápidos de navegación (Escritorio) -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
-        <a href="#reflexion-hoy" class="hover:text-amberwarm transition-colors">Reflexión de Hoy</a>
-        <a href="#historias" class="hover:text-amberwarm transition-colors">Historias</a>
-        <a href="#sobre-tono" class="hover:text-amberwarm transition-colors">Sobre Toño</a>
-        <a href="#comunidad" class="hover:text-amberwarm transition-colors">Alianzas</a>
-      </nav>
+    <!-- Botones de Redes Sociales -->
+    <section class="social-section" aria-label="Redes sociales">
+      <h2>Síguenos en nuestras redes oficiales</h2>
+      <div class="social-buttons">
+        <!-- INSTAGRAM -->
+        <a href="https://www.instagram.com/tonoysushistorias" target="_blank" rel="noopener noreferrer" class="btn-social btn-instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Instagram
+        </a>
 
-      <!-- Botón píldora Seguir en Facebook -->
-      <!-- CONFIGURACIÓN: Enlace oficial conectado al perfil de Facebook de Toño -->
-      <a
-        href="https://www.facebook.com/profile.php?id=100076458303953"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 bg-fbblue hover:bg-fbbluehover active:scale-95 text-white font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all"
-      >
-        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-        </svg>
-        <span>Seguir en Facebook</span>
-      </a>
-    </div>
-  </header>
+        <!-- TIKTOK -->
+        <a href="https://www.tiktok.com/@tonoysushistorias" target="_blank" rel="noopener noreferrer" class="btn-social btn-tiktok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          TikTok
+        </a>
 
-  <main id="inicio">
-    <!-- =====================================================================
-         2. HERO SECTION DE ALTO IMPACTO
-         ===================================================================== -->
-    <section class="hero-backdrop pt-8 pb-14 sm:pt-14 sm:pb-20 border-b border-sand">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-
-          <!-- Columna Izquierda: Propuesta de valor y botones de acción -->
-          <div class="lg:col-span-7 text-center lg:text-left">
-            <!-- Insignia de prueba social destacada -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100/90 border border-amber-300/80 text-amberdeep font-semibold text-xs sm:text-sm mb-6 shadow-sm">
-              <span class="text-amberwarm text-base leading-none">★</span>
-              <span>+39.000 Seguidores en Facebook</span>
-            </div>
-
-            <!-- Titular emotivo en Playfair Display -->
-            <h1 class="font-serif font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] text-ink leading-[1.15] tracking-tight mb-5">
-              Historias que llegan al alma y reflexiones para
-              <span class="relative inline-block text-amberwarm">
-                bendecir tu día
-                <svg class="absolute -bottom-1.5 left-0 w-full h-2.5 text-amber-300/80" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M2 9C55 3 145 3 198 9" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>
-                </svg>
-              </span>
-            </h1>
-
-            <!-- Subtítulo cercano -->
-            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-              Un espacio creado con el corazón para compartir relatos de nuestra gente, palabras de fe, gratitud por el trabajo diario y mensajes que renuevan la esperanza de toda la familia.
-            </p>
-
-            <!-- Botones principales de conversión -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 sm:gap-4">
-              <!-- Botón Principal: Seguir a Toño en Facebook -->
-              <a
-                href="https://www.facebook.com/profile.php?id=100076458303953"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-3 bg-fbblue hover:bg-fbbluehover active:scale-[0.99] text-white font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-blue-500/25 transition-all"
-              >
-                <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                </svg>
-                <span>Seguir a Toño en Facebook</span>
-              </a>
-
-              <!-- Botón Secundario: Compartir página por WhatsApp -->
-              <button
-                type="button"
-                onclick="sharePageOnWhatsApp()"
-                class="inline-flex items-center justify-center gap-2.5 bg-wagreen hover:bg-wagreenhover active:scale-[0.99] text-white font-bold text-base px-6 py-4 rounded-2xl shadow-lg shadow-emerald-500/20 transition-all cursor-pointer"
-              >
-                <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
-                </svg>
-                <span>Compartir página por WhatsApp</span>
-              </button>
-            </div>
-
-            <!-- Nota de confianza -->
-            <p class="mt-4 text-xs sm:text-sm text-slate-500 flex items-center justify-center lg:justify-start gap-2">
-              <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
-              Contenido gratuito todos los días • Historias, Reels y mensajes positivos
-            </p>
-          </div>
-
-          <!-- Columna Derecha: Tarjeta visual destacada con marco dorado para la foto de Toño -->
-          <div class="lg:col-span-5">
-            <div class="relative max-w-md mx-auto bg-white rounded-3xl p-5 sm:p-6 border border-sand shadow-editorial">
-              <!-- Insignia flotante superior -->
-              <div class="animate-float absolute -top-3.5 right-5 bg-ink text-white text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-md flex items-center gap-1.5 z-10">
-                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                Página Oficial
-              </div>
-
-              <!-- Marco Dorado Elegante para Foto de Perfil -->
-              <!-- CONFIGURACIÓN DE FOTO:
-                   Cuando subas esta página a tu hosting, puedes guardar la foto de tu papá
-                   como "foto-tono.webp" en la misma carpeta y descomentar la etiqueta <img>
-                   o probarla ahora mismo usando el botón "Probar con foto local". -->
-              <div class="relative rounded-2xl p-1.5 bg-gradient-to-br from-amber-300 via-amberwarm to-amber-700 shadow-goldglow">
-                <div class="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-gradient-to-b from-amber-50 via-orange-50/70 to-amber-100/80 flex flex-col items-center justify-center text-center p-4">
-
-                  <!-- Imagen cargada dinámicamente por el usuario (oculta hasta seleccionar foto) -->
-                  <img
-                    id="tono-preview-img"
-                    src=""
-                    alt="Foto de Toño y sus Historias"
-                    class="hidden absolute inset-0 w-full h-full object-cover object-center"
-                    onerror="resetPhotoPreview()"
-                  />
-
-                  <!-- Ilustración Editorial Cálida por Defecto (SVG de libros apilados + sol + narrador) -->
-                  <div id="tono-default-illustration" class="flex flex-col items-center justify-center transition-opacity duration-300">
-                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/95 border-2 border-amber-300 shadow-md flex items-center justify-center mb-3">
-                      <svg class="w-14 h-14 sm:w-16 sm:h-16 text-amberwarm" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                        <!-- Rayos cálidos de inspiración -->
-                        <circle cx="32" cy="20" r="9" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
-                        <path d="M32 6V9M18 12L20.5 14.5M46 12L43.5 14.5M13 22H16M48 22H51" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
-                        <!-- Pila de libros (homenaje a la portada oficial de Toño y sus Historias) -->
-                        <rect x="16" y="34" width="32" height="6" rx="2" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
-                        <path d="M20 37H44" stroke="#D97706" stroke-width="1.5" stroke-linecap="round"/>
-                        <rect x="14" y="40" width="36" height="6.5" rx="2" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
-                        <path d="M18 43.2H46" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
-                        <rect x="17" y="46.5" width="30" height="6.5" rx="2" fill="#FFFFFF" stroke="#78350F" stroke-width="2"/>
-                        <path d="M21 49.8H43" stroke="#D97706" stroke-width="1.5" stroke-linecap="round"/>
-                      </svg>
-                    </div>
-                    <p class="font-serif font-bold text-lg text-ink">Toño y sus Historias</p>
-                    <p class="text-xs text-amberdeep font-medium mt-0.5">Relatos con propósito y fe diaria</p>
-                  </div>
-
-                  <!-- Botón discreto para previsualizar con la foto real desde PC o celular -->
-                  <div class="absolute bottom-2.5 right-2.5 flex items-center gap-1.5 z-10">
-                    <label
-                      for="photo-upload-input"
-                      title="Selecciona una foto de tu galería para ver cómo luce en el marco"
-                      class="cursor-pointer inline-flex items-center gap-1.5 bg-white/95 hover:bg-white text-ink border border-amber-300/80 text-[11px] font-semibold px-3 py-1.5 rounded-full shadow-sm transition-all"
-                    >
-                      <svg class="w-3.5 h-3.5 text-amberwarm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                        <circle cx="12" cy="13" r="4"/>
-                      </svg>
-                      <span id="photo-btn-label">Probar con foto local</span>
-                    </label>
-                    <button
-                      id="reset-photo-btn"
-                      type="button"
-                      onclick="resetPhotoPreview()"
-                      class="hidden bg-ink/80 hover:bg-ink text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-full shadow-sm transition-all"
-                      title="Volver a la ilustración"
-                    >
-                      ✕
-                    </button>
-                    <input
-                      id="photo-upload-input"
-                      type="file"
-                      accept="image/*"
-                      class="hidden"
-                      onchange="handleLocalPhotoUpload(event)"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <!-- Métricas visuales de la comunidad -->
-              <div class="grid grid-cols-3 gap-2.5 mt-5 pt-4 border-t border-sand text-center">
-                <div class="bg-cream rounded-2xl p-2.5">
-                  <p class="font-serif font-extrabold text-lg sm:text-xl text-ink">+39K</p>
-                  <p class="text-[11px] font-medium text-slate-500 leading-tight mt-0.5">Seguidores fieles</p>
-                </div>
-                <div class="bg-cream rounded-2xl p-2.5">
-                  <p class="font-serif font-extrabold text-lg sm:text-xl text-amberwarm">Diario</p>
-                  <p class="text-[11px] font-medium text-slate-500 leading-tight mt-0.5">Mensajes de fe</p>
-                </div>
-                <div class="bg-cream rounded-2xl p-2.5">
-                  <p class="font-serif font-extrabold text-lg sm:text-xl text-fbblue">Activa</p>
-                  <p class="text-[11px] font-medium text-slate-500 leading-tight mt-0.5">Comunidad unida</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
+        <!-- FACEBOOK -->
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="btn-social btn-facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+          Facebook
+        </a>
       </div>
     </section>
 
-    <!-- =====================================================================
-         3. MÓDULO INTERACTIVO: REFLEXIÓN DEL DÍA PARA COMPARTIR
-         ===================================================================== -->
-    <section id="reflexion-hoy" class="py-14 sm:py-20 reveal">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-8 sm:mb-10">
-          <span class="text-xs font-bold uppercase tracking-widest text-amberwarm">Para enviar a quien más quieres</span>
-          <h2 class="font-serif font-bold text-2xl sm:text-4xl text-ink mt-2">
-            Reflexión del Día para Compartir
-          </h2>
-          <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-xl mx-auto">
-            Elige una palabra de aliento, cópiala o envíala directamente a tus grupos familiares de WhatsApp con un solo toque.
-          </p>
-        </div>
+    <!-- Galería de Videos -->
+    <section aria-label="Videos destacados">
+      <div class="videos-header">
+        <h2>Historias en <span>Video</span></h2>
+        <p>Anécdotas reales contadas desde el corazón</p>
+      </div>
 
-        <!-- Postal Literaria / Editorial -->
-        <div class="postcard-pattern relative rounded-3xl border-2 border-amber-200/80 shadow-editorial p-6 sm:p-10 md:p-12 overflow-hidden">
-          <!-- Adorno de esquina superior izquierda -->
-          <div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-amber-400/70 rounded-tl-xl pointer-events-none"></div>
-          <!-- Adorno de esquina inferior derecha -->
-          <div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-amber-400/70 rounded-br-xl pointer-events-none"></div>
-
-          <!-- Encabezado de la postal -->
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
-            <span id="quote-category" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-amber-100 text-amberdeep">
-              ✦ Bendición Laboral
-            </span>
-            <span id="quote-counter" class="text-xs font-semibold text-slate-400">
-              Reflexión 1 de 8
-            </span>
+      <div class="video-grid">
+        <!-- VIDEO 1 -->
+        <article class="video-card">
+          <div class="video-wrapper">
+            <video controls playsinline preload="metadata" poster="banner.jpg">
+              <source src="video1.mp4" type="video/mp4">
+              Tu navegador no soporta la reproducción de video.
+            </video>
           </div>
-
-          <!-- Cuerpo de la reflexión con transición suave -->
-          <div id="quote-container" class="quote-fade my-4 sm:my-6 text-center">
-            <svg class="w-9 h-9 text-amber-300 mx-auto mb-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-            </svg>
-            <blockquote id="quote-text" class="font-serif italic font-bold text-xl sm:text-3xl text-ink leading-snug max-w-2xl mx-auto">
-              “Que hoy tu trabajo sea bendecido y tu esfuerzo reconocido.”
-            </blockquote>
-            <p class="mt-4 text-xs sm:text-sm font-semibold text-amberdeep">
-              — Toño y sus Historias
-            </p>
+          <div class="video-info">
+            <h3>Historia #1: Relatos del campo</h3>
+            <p>Una anécdota inolvidable que deja enseñanza.</p>
           </div>
+        </article>
 
-          <!-- Botones interactivos de la postal -->
-          <div class="mt-8 pt-6 border-t border-sand flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
-            <!-- Botón: Nueva reflexión -->
-            <button
-              type="button"
-              onclick="nextQuote()"
-              class="inline-flex items-center justify-center gap-2 bg-cream hover:bg-amber-50 text-ink border border-amber-300/90 font-semibold text-sm px-5 py-3.5 rounded-xl transition-all active:scale-95 cursor-pointer"
-            >
-              <svg class="w-4 h-4 text-amberwarm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="23 4 23 10 17 10"/>
-                <polyline points="1 20 1 14 7 14"/>
-                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-              </svg>
-              <span>Nueva reflexión</span>
-            </button>
-
-            <!-- Botón: Copiar frase -->
-            <button
-              type="button"
-              onclick="copyCurrentQuote()"
-              class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-ink border border-slate-300 font-semibold text-sm px-5 py-3.5 rounded-xl transition-all active:scale-95 cursor-pointer"
-            >
-              <svg class="w-4 h-4 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-              <span>Copiar frase</span>
-            </button>
-
-            <!-- Botón: Enviar esta reflexión por WhatsApp -->
-            <button
-              type="button"
-              onclick="shareQuoteOnWhatsApp()"
-              class="inline-flex items-center justify-center gap-2 bg-wagreen hover:bg-wagreenhover text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-md shadow-emerald-500/20 transition-all active:scale-95 cursor-pointer"
-            >
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
-              </svg>
-              <span>Enviar esta reflexión por WhatsApp</span>
-            </button>
+        <!-- VIDEO 2 -->
+        <article class="video-card">
+          <div class="video-wrapper">
+            <video controls playsinline preload="metadata" poster="banner.jpg">
+              <source src="video2.mp4" type="video/mp4">
+              Tu navegador no soporta la reproducción de video.
+            </video>
           </div>
-        </div>
+          <div class="video-info">
+            <h3>Historia #2: Memorias que marcan</h3>
+            <p>Vivencias reales contadas por Toño.</p>
+          </div>
+        </article>
+
+        <!-- VIDEO 3 -->
+        <article class="video-card">
+          <div class="video-wrapper">
+            <video controls playsinline preload="metadata" poster="banner.jpg">
+              <source src="video3.mp4" type="video/mp4">
+              Tu navegador no soporta la reproducción de video.
+            </video>
+          </div>
+          <div class="video-info">
+            <h3>Historia #3: Consejos de vida</h3>
+            <p>Reflexiones directas para compartir en familia.</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- =====================================================================
-         4. VITRINA: HISTORIAS Y MENSAJES DESTACADOS
-         ===================================================================== -->
-    <section id="historias" class="py-14 sm:py-20 bg-white border-y border-sand reveal">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-amberwarm">Lo más compartido en nuestra página</span>
-            <h2 class="font-serif font-bold text-2xl sm:text-4xl text-ink mt-2">
-              Historias y Mensajes Destacados
-            </h2>
-          </div>
-          <a
-            href="https://www.facebook.com/profile.php?id=100076458303953"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-sm font-bold text-fbblue hover:text-fbbluehover transition-colors"
-          >
-            <span>Ver todos los Reels y fotos en Facebook</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-
-        <!-- Grid de 3 tarjetas editoriales -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-
-          <!-- Tarjeta 1: Fe y Fortaleza -->
-          <article class="group bg-cream rounded-3xl border border-sand overflow-hidden shadow-sm hover:shadow-editorial transition-all flex flex-col">
-            <!-- Cabecera visual SVG cálida -->
-            <div class="h-44 bg-gradient-to-br from-amber-100 via-orange-100 to-amber-200/80 relative flex items-center justify-center p-6 overflow-hidden">
-              <svg class="w-20 h-20 text-amberwarm group-hover:scale-110 transition-transform duration-500" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <circle cx="32" cy="32" r="22" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
-                <path d="M32 16V48M22 26H42" stroke="#B45309" stroke-width="3.5" stroke-linecap="round"/>
-                <path d="M16 44C21 40 43 40 48 44" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              <span class="absolute top-4 left-4 bg-white/95 text-amberdeep text-xs font-bold px-3 py-1 rounded-full shadow-sm">
-                Fe y Fortaleza
-              </span>
-            </div>
-            <div class="p-6 flex-1 flex flex-col">
-              <h3 class="font-serif font-bold text-xl text-ink leading-snug mb-2.5">
-                Humíllate ante la presencia de Dios y Él te exaltará
-              </h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-1">
-                Cuando sientas que las fuerzas flaquean o que el camino se pone cuesta arriba, recuerda que doblar rodillas no es señal de derrota, sino el inicio de tu mayor victoria...
-              </p>
-              <button
-                type="button"
-                onclick="openStoryModal(0)"
-                class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-amber-50 text-ink border border-sand hover:border-amber-300 font-bold text-sm py-3 px-4 rounded-xl transition-all cursor-pointer"
-              >
-                <span>Leer historia completa</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          </article>
-
-          <!-- Tarjeta 2: Historias de Nuestra Gente - Mamá Eva -->
-          <article class="group bg-cream rounded-3xl border border-sand overflow-hidden shadow-sm hover:shadow-editorial transition-all flex flex-col">
-            <div class="h-44 bg-gradient-to-br from-rose-100/80 via-amber-100 to-orange-100 relative flex items-center justify-center p-6 overflow-hidden">
-              <svg class="w-20 h-20 text-amberdeep group-hover:scale-110 transition-transform duration-500" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <circle cx="32" cy="32" r="22" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
-                <path d="M32 45C32 45 18 35.5 18 26.5C18 22.3 21.3 19 25.5 19C28.1 19 30.5 20.3 32 22.4C33.5 20.3 35.9 19 38.5 19C42.7 19 46 22.3 46 26.5C46 35.5 32 45 32 45Z" fill="#FDE68A" stroke="#B45309" stroke-width="2.5" stroke-linejoin="round"/>
-              </svg>
-              <span class="absolute top-4 left-4 bg-white/95 text-amberdeep text-xs font-bold px-3 py-1 rounded-full shadow-sm">
-                Historias de Nuestra Gente • Mamá Eva
-              </span>
-            </div>
-            <div class="p-6 flex-1 flex flex-col">
-              <h3 class="font-serif font-bold text-xl text-ink leading-snug mb-2.5">
-                El cariño inolvidable y el ejemplo de Mamá Eva
-              </h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-1">
-                Hay personas en nuestros barrios y familias que dejan huella con una sonrisa sincera, un plato servido con amor y un consejo oportuno. Así recordamos y honramos a quienes nos enseñaron a vivir...
-              </p>
-              <button
-                type="button"
-                onclick="openStoryModal(1)"
-                class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-amber-50 text-ink border border-sand hover:border-amber-300 font-bold text-sm py-3 px-4 rounded-xl transition-all cursor-pointer"
-              >
-                <span>Leer historia completa</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          </article>
-
-          <!-- Tarjeta 3: Bendición Diaria -->
-          <article class="group bg-cream rounded-3xl border border-sand overflow-hidden shadow-sm hover:shadow-editorial transition-all flex flex-col">
-            <div class="h-44 bg-gradient-to-br from-sky-100/70 via-amber-50 to-amber-100 relative flex items-center justify-center p-6 overflow-hidden">
-              <svg class="w-20 h-20 text-amberwarm group-hover:scale-110 transition-transform duration-500" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <circle cx="32" cy="32" r="22" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
-                <path d="M16 38H48" stroke="#B45309" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M22 38C22 32.4772 26.4772 28 32 28C37.5228 28 42 32.4772 42 38" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
-                <path d="M32 18V22M20 23L22.5 25.5M44 23L41.5 25.5" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
-              </svg>
-              <span class="absolute top-4 left-4 bg-white/95 text-amberdeep text-xs font-bold px-3 py-1 rounded-full shadow-sm">
-                Bendición Diaria
-              </span>
-            </div>
-            <div class="p-6 flex-1 flex flex-col">
-              <h3 class="font-serif font-bold text-xl text-ink leading-snug mb-2.5">
-                Que hoy tu trabajo sea bendecido y tu esfuerzo reconocido
-              </h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-1">
-                Para quienes madrugan con ilusión, salen a lucharla honradamente y regresan a casa con la satisfacción del deber cumplido: Dios ve cada sacrificio silencioso que haces por los tuyos...
-              </p>
-              <button
-                type="button"
-                onclick="openStoryModal(2)"
-                class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-amber-50 text-ink border border-sand hover:border-amber-300 font-bold text-sm py-3 px-4 rounded-xl transition-all cursor-pointer"
-              >
-                <span>Leer historia completa</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         5. SECCIÓN: SOBRE TOÑO Y SUS HISTORIAS
-         ===================================================================== -->
-    <section id="sobre-tono" class="py-14 sm:py-20 reveal">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <div class="bg-white rounded-3xl border border-sand p-7 sm:p-12 shadow-editorial">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <!-- Emblema Editorial de Libros -->
-            <div class="md:col-span-4 flex flex-col items-center text-center">
-              <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-3xl bg-night text-white flex flex-col items-center justify-center p-4 shadow-lg border-2 border-amber-400/60">
-                <svg class="w-16 h-16 text-amber-300" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                  <rect x="14" y="16" width="36" height="7" rx="2" fill="#FAF8F5" stroke="#D97706" stroke-width="2"/>
-                  <rect x="12" y="25" width="40" height="7" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
-                  <rect x="15" y="34" width="34" height="7" rx="2" fill="#FAF8F5" stroke="#D97706" stroke-width="2"/>
-                  <rect x="13" y="43" width="38" height="7" rx="2" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>
-                </svg>
-                <span class="text-[11px] font-bold tracking-wider uppercase text-amber-300 mt-1.5">Desde el corazón</span>
-              </div>
-            </div>
-
-            <!-- Relato humano sobre Toño -->
-            <div class="md:col-span-8 text-center md:text-left">
-              <span class="text-xs font-bold uppercase tracking-widest text-amberwarm">¿Quién está detrás de la página?</span>
-              <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink mt-1.5 mb-4">
-                Sobre Toño y sus Historias
-              </h2>
-              <p class="text-slate-600 text-base leading-relaxed mb-4">
-                <strong>Toño y sus Historias</strong> nació con una misión sencilla pero poderosa: regalar todos los días una palabra de ánimo, una oración sincera y relatos reales que nos recuerden el valor de la familia, la gratitud y la fe en Dios.
-              </p>
-              <p class="text-slate-600 text-base leading-relaxed mb-6">
-                Lo que empezó compartiendo reflexiones con amigos y vecinos hoy reúne a una hermosa familia digital de <strong>más de 39.000 seguidores</strong> que cada mañana encuentran aquí un motivo para sonreír, seguir adelante y compartir bendiciones con quienes más quieren.
-              </p>
-              <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
-                <a
-                  href="https://www.facebook.com/profile.php?id=100076458303953"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 bg-fbblue hover:bg-fbbluehover text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm transition-all"
-                >
-                  <span>Únete a los +39.000 seguidores</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         6. SECCIÓN: COMUNIDAD Y ALIANZAS / PAUTA
-         ===================================================================== -->
-    <section id="comunidad" class="pb-16 sm:pb-24 reveal">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-
-          <!-- Tarjeta A: Invitación a compartir en grupos familiares -->
-          <div class="bg-gradient-to-br from-emerald-50 to-teal-50/60 rounded-3xl border border-emerald-200/80 p-7 sm:p-9 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-2xl bg-wagreen/15 text-emerald-700 flex items-center justify-center mb-4">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                  <circle cx="9" cy="7" r="4"/>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                </svg>
-              </div>
-              <h3 class="font-serif font-bold text-2xl text-ink mb-2.5">
-                Comparte esta bendición con tu familia
-              </h3>
-              <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
-                Ayúdanos a que estos mensajes positivos lleguen a más hogares. Envía el enlace oficial de <strong>Toño y sus Historias</strong> a tus grupos de WhatsApp familiares y de amigos.
-              </p>
-            </div>
-            <div>
-              <button
-                type="button"
-                onclick="sharePageOnWhatsApp()"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-wagreen hover:bg-wagreenhover text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-md shadow-emerald-500/20 transition-all cursor-pointer"
-              >
-                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
-                </svg>
-                <span>Enviar a grupos de WhatsApp</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Tarjeta B: Contacto para Alianzas / Publicidad -->
-          <div class="bg-gradient-to-br from-amber-50 to-orange-50/60 rounded-3xl border border-amber-200/80 p-7 sm:p-9 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-2xl bg-amberwarm/15 text-amberdeep flex items-center justify-center mb-4">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-                </svg>
-              </div>
-              <h3 class="font-serif font-bold text-2xl text-ink mb-2.5">
-                ¿Quieres promocionar tu marca o negocio?
-              </h3>
-              <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
-                Conecta tu emprendimiento, negocio local o proyecto con una audiencia orgánica y cercana de <strong>+39.000 personas</strong> mediante menciones y colaboraciones auténticas.
-              </p>
-            </div>
-            <div>
-              <button
-                type="button"
-                onclick="openPartnerModal()"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ink hover:bg-slate-800 text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-sm transition-all cursor-pointer"
-              >
-                <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                  <polyline points="22,6 12,13 2,6"/>
-                </svg>
-                <span>Contacto para Alianzas / Publicidad</span>
-              </button>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
+    <footer>
+      <p>© 2026 Toño y sus Historias. Todos los derechos reservados.</p>
+    </footer>
   </main>
 
-  <!-- =====================================================================
-       7. FOOTER OSCURO ELEGANTE (#0F172A)
-       ===================================================================== -->
-  <footer class="bg-night text-slate-300 pt-14 pb-12 border-t border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-slate-800">
-        <!-- Marca en el footer -->
-        <div class="text-center md:text-left">
-          <div class="inline-flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-xl bg-amberwarm/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-              </svg>
-            </span>
-            <span class="font-serif font-bold text-xl text-white">Toño y sus Historias</span>
-          </div>
-          <p class="text-sm text-slate-400 mt-2.5 max-w-md">
-            Historias reales, reflexiones de fe y palabras de bendición para acompañar cada día de tu vida.
-          </p>
-        </div>
-
-        <!-- Botones de acción en el footer -->
-        <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-          <a
-            href="https://www.facebook.com/profile.php?id=100076458303953"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-fbblue hover:bg-fbbluehover text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-all"
-          >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-            </svg>
-            <span>Seguir en Facebook</span>
-          </a>
-
-          <button
-            type="button"
-            onclick="sharePageOnWhatsApp()"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm px-5 py-3.5 rounded-xl transition-all cursor-pointer"
-          >
-            <span>Compartir por WhatsApp</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Créditos inferiores -->
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 text-center">
-        <p>© <span id="current-year"></span> Toño y sus Historias. Todos los derechos reservados.</p>
-        <p class="text-amber-300/90 font-medium">“Que hoy tu trabajo sea bendecido y tu esfuerzo reconocido”</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- =====================================================================
-       BARRA INFERIOR FIJA EN DISPOSITIVOS MÓVILES (MOBILE-FIRST)
-       ===================================================================== -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-sand px-3 py-2.5 shadow-[0_-8px_25px_rgba(15,23,42,0.08)]">
-    <div class="flex items-center gap-2 max-w-md mx-auto">
-      <a
-        href="https://www.facebook.com/profile.php?id=100076458303953"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex-1 inline-flex items-center justify-center gap-2 bg-fbblue active:bg-fbbluehover text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm"
-      >
-        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-        </svg>
-        <span>Seguir en Facebook</span>
-      </a>
-      <button
-        type="button"
-        onclick="sharePageOnWhatsApp()"
-        aria-label="Compartir en WhatsApp"
-        class="inline-flex items-center justify-center bg-wagreen active:bg-wagreenhover text-white p-3 rounded-xl shadow-sm"
-      >
-        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
-        </svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       MODAL 1: LECTOR DE HISTORIA COMPLETA
-       ===================================================================== -->
-  <div
-    id="story-modal"
-    class="hidden fixed inset-0 z-50 bg-night/60 backdrop-blur-sm flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="story-modal-title"
-    onclick="if(event.target === this) closeStoryModal()"
-  >
-    <div class="bg-white rounded-3xl max-w-xl w-full border border-sand shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
-      <div class="bg-cream px-6 py-4 border-b border-sand flex items-center justify-between">
-        <span id="story-modal-badge" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amberdeep">
-          Categoría
-        </span>
-        <button
-          type="button"
-          onclick="closeStoryModal()"
-          class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 text-slate-600 flex items-center justify-center font-bold transition-colors cursor-pointer"
-          aria-label="Cerrar ventana"
-        >
-          ✕
-        </button>
-      </div>
-      <div class="p-6 sm:p-8 max-h-[75vh] overflow-y-auto">
-        <h3 id="story-modal-title" class="font-serif font-bold text-2xl sm:text-3xl text-ink leading-snug mb-4">
-          Título de la historia
-        </h3>
-        <div id="story-modal-body" class="space-y-4 text-slate-600 text-base leading-relaxed">
-          <!-- Contenido dinámico -->
-        </div>
-        <div class="mt-8 pt-6 border-t border-sand flex flex-col sm:flex-row gap-3">
-          <a
-            href="https://www.facebook.com/profile.php?id=100076458303953"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex-1 inline-flex items-center justify-center gap-2 bg-fbblue hover:bg-fbbluehover text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-sm transition-all"
-          >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-            </svg>
-            <span>Comentar y seguir en Facebook</span>
-          </a>
-          <button
-            type="button"
-            onclick="copyCurrentStory()"
-            class="inline-flex items-center justify-center gap-2 bg-cream hover:bg-amber-50 text-ink border border-sand font-semibold text-sm py-3.5 px-5 rounded-xl transition-all cursor-pointer"
-          >
-            <span>Copiar mensaje</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       MODAL 2: CONTACTO PARA ALIANZAS / PUBLICIDAD
-       ===================================================================== -->
-  <div
-    id="partner-modal"
-    class="hidden fixed inset-0 z-50 bg-night/60 backdrop-blur-sm flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="partner-modal-title"
-    onclick="if(event.target === this) closePartnerModal()"
-  >
-    <div class="bg-white rounded-3xl max-w-lg w-full border border-sand shadow-2xl overflow-hidden">
-      <div class="bg-cream px-6 py-4 border-b border-sand flex items-center justify-between">
-        <span class="text-xs font-bold uppercase tracking-wider text-amberdeep">Alianzas y Publicidad</span>
-        <button
-          type="button"
-          onclick="closePartnerModal()"
-          class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 text-slate-600 flex items-center justify-center font-bold transition-colors cursor-pointer"
-          aria-label="Cerrar ventana"
-        >
-          ✕
-        </button>
-      </div>
-      <form onsubmit="handlePartnerSubmit(event)" class="p-6 sm:p-8 space-y-4">
-        <div>
-          <h3 id="partner-modal-title" class="font-serif font-bold text-2xl text-ink">
-            Pauta con Toño y sus Historias
-          </h3>
-          <p class="text-sm text-slate-600 mt-1">
-            Completa tus datos para preparar tu propuesta comercial o envíanos un mensaje directo por Facebook Messenger.
-          </p>
-        </div>
-
-        <div>
-          <label for="partner-name" class="block text-xs font-bold text-ink uppercase tracking-wide mb-1.5">Tu nombre o empresa</label>
-          <input
-            id="partner-name"
-            type="text"
-            required
-            placeholder="Ej. Panadería La Esperanza / Carlos Gómez"
-            class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-amberwarm focus:ring-2 focus:ring-amber-200"
-          />
-        </div>
-
-        <div>
-          <label for="partner-contact" class="block text-xs font-bold text-ink uppercase tracking-wide mb-1.5">WhatsApp o correo de contacto</label>
-          <input
-            id="partner-contact"
-            type="text"
-            required
-            placeholder="Ej. 300 123 4567 o correo@empresa.com"
-            class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-amberwarm focus:ring-2 focus:ring-amber-200"
-          />
-        </div>
-
-        <div>
-          <label for="partner-message" class="block text-xs font-bold text-ink uppercase tracking-wide mb-1.5">¿Qué te gustaría promocionar?</label>
-          <textarea
-            id="partner-message"
-            rows="3"
-            required
-            placeholder="Cuéntanos brevemente sobre tu producto, evento o negocio local..."
-            class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-amberwarm focus:ring-2 focus:ring-amber-200"
-          ></textarea>
-        </div>
-
-        <div class="pt-2 flex flex-col sm:flex-row gap-3">
-          <button
-            type="submit"
-            class="flex-1 bg-ink hover:bg-slate-800 text-white font-bold text-sm py-3.5 px-5 rounded-xl transition-all cursor-pointer"
-          >
-            Copiar solicitud y abrir Facebook
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       NOTIFICACIÓN TOAST FLOTANTE (SIN ALERTAS NATIVAS)
-       ===================================================================== -->
-  <div
-    id="toast-notification"
-    role="status"
-    aria-live="polite"
-    class="pointer-events-none fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300"
-  >
-    <div class="bg-night text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-full shadow-xl border border-slate-700 flex items-center gap-2.5 whitespace-nowrap">
-      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-      <span id="toast-message">¡Copiado al portapapeles!</span>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       JAVASCRIPT FUNCIONAL E INTERACTIVO
-       ===================================================================== -->
-  <script>
-    // CONFIGURACIÓN CENTRALIZADA DE LA PÁGINA
-    const CONFIG = {
-      facebookUrl: 'https://www.facebook.com/profile.php?id=100076458303953',
-      pageName: 'Toño y sus Historias'
-    };
-
-    // Banco de reflexiones auténticas al estilo de "Toño y sus Historias"
-    const REFLECTIONS = [
-      {
-        category: 'Bendición Laboral',
-        text: 'Que hoy tu trabajo sea bendecido y tu esfuerzo reconocido.'
-      },
-      {
-        category: 'Fe y Humildad',
-        text: 'Humíllate ante la presencia de Dios y Él te exaltará a su debido tiempo.'
-      },
-      {
-        category: 'Camino con Propósito',
-        text: 'No importa el rumbo que elijas; si vas con Dios, ya vas ganando.'
-      },
-      {
-        category: 'Gratitud Diaria',
-        text: 'Las mejores historias nacen del corazón, de la humildad y de la gratitud diaria.'
-      },
-      {
-        category: 'Familia y Hogar',
-        text: 'Que nunca falte el pan en tu mesa, la salud en tu hogar ni la paz en tu corazón.'
-      },
-      {
-        category: 'Fortaleza en la Prueba',
-        text: 'A veces Dios calma la tormenta, y otras veces calma tu corazón mientras pasa la lluvia.'
-      },
-      {
-        category: 'Sabiduría de Vida',
-        text: 'Quien siembra bondad y respeto siempre cosecha puertas abiertas y amigos sinceros.'
-      },
-      {
-        category: 'Nuevo Amanecer',
-        text: 'Cada mañana es una página en blanco que Dios te regala para escribir algo hermoso.'
-      }
-    ];
-
-    // Historias completas para la vitrina modal
-    const STORIES = [
-      {
-        badge: 'Fe y Fortaleza',
-        title: 'Humíllate ante la presencia de Dios y Él te exaltará',
-        paragraphs: [
-          'En la vida todos atravesamos días en los que parece que el esfuerzo no alcanza y las respuestas tardan en llegar. En esos momentos, el orgullo nos invita a rendirnos, pero la fe nos enseña a confiar.',
-          'Humillarse ante Dios no significa bajar la cabeza ante los problemas, sino reconocer con sencillez que solos no podemos, pero de Su mano todo es posible.',
-          'Sigue haciendo el bien, mantén limpio tu corazón y ten paciencia: lo que hoy siembras con lágrimas y fe, mañana lo recogerás con alegría.'
-        ]
-      },
-      {
-        badge: 'Historias de Nuestra Gente • Mamá Eva',
-        title: 'El cariño inolvidable y el ejemplo de Mamá Eva',
-        paragraphs: [
-          'En cada comunidad existen personas que se convierten en el corazón de todos. Mujeres y hombres de palabra noble que siempre tienen una sonrisa, un consejo sabio y una bendición lista para quien pasa por su puerta.',
-          'Recordar a Mamá Eva es celebrar nuestras raíces, el respeto por los mayores y esa calidez humana que nos une como vecinos y familia.',
-          'Honremos en vida a nuestros seres queridos, escuchemos sus historias y nunca dejemos morir las enseñanzas que nos dejaron.'
-        ]
-      },
-      {
-        badge: 'Bendición Diaria',
-        title: 'Que hoy tu trabajo sea bendecido y tu esfuerzo reconocido',
-        paragraphs: [
-          'Desde muy temprano, miles de padres, madres y jóvenes salen de sus casas con una meta clara: sacar adelante a su familia con trabajo honesto y dedicación.',
-          'Aunque a veces sientas que nadie nota todo lo que te esfuerzas, Dios sí ve cada madrugón, cada gota de sudor y cada oración que haces en silencio por los tuyos.',
-          '¡Ánimo! Que hoy se abran puertas de bendición, prosperidad y respaldo en todo lo que emprendas.'
-        ]
-      }
-    ];
-
-    let currentQuoteIndex = 0;
-    let activeStoryIndex = 0;
-    let toastTimeout = null;
-
-    // Inicializar año del footer y animaciones al cargar
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('current-year').textContent = new Date().getFullYear();
-      setupScrollReveal();
-    });
-
-    // Función segura para copiar texto al portapapeles (compatible con iframes y móviles)
-    function copyTextSafely(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.left = '-9999px';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-      } catch (err) {
-        console.error('No se pudo copiar el texto:', err);
-      }
-      document.body.removeChild(textarea);
-    }
-
-    // Mostrar notificación Toast elegante
-    function showToast(message) {
-      const toast = document.getElementById('toast-notification');
-      const msgEl = document.getElementById('toast-message');
-      msgEl.textContent = message;
-
-      toast.classList.remove('opacity-0', 'translate-y-3');
-      toast.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', 'translate-y-3');
-      }, 3200);
-    }
-
-    // Cambiar a la siguiente reflexión con animación suave
-    function nextQuote() {
-      const container = document.getElementById('quote-container');
-      container.classList.add('changing');
-
-      setTimeout(() => {
-        currentQuoteIndex = (currentQuoteIndex + 1) % REFLECTIONS.length;
-        const item = REFLECTIONS[currentQuoteIndex];
-
-        document.getElementById('quote-category').textContent = `✦ ${item.category}`;
-        document.getElementById('quote-text').textContent = `“${item.text}”`;
-        document.getElementById('quote-counter').textContent = `Reflexión ${currentQuoteIndex + 1} de ${REFLECTIONS.length}`;
-
-        container.classList.remove('changing');
-      }, 220);
-    }
-
-    // Copiar reflexión activa
-    function copyCurrentQuote() {
-      const item = REFLECTIONS[currentQuoteIndex];
-      const formatted = `“${item.text}”\n— ${CONFIG.pageName} ✨\nSíguenos en Facebook: ${CONFIG.facebookUrl}`;
-      copyTextSafely(formatted);
-      showToast('¡Reflexión copiada! Lista para compartir');
-    }
-
-    // Enviar reflexión activa por WhatsApp
-    function shareQuoteOnWhatsApp() {
-      const item = REFLECTIONS[currentQuoteIndex];
-      const message = `✨ *Reflexión del día:*\n\n“${item.text}”\n\n📖 De *${CONFIG.pageName}* (más de 39.000 seguidores).\n👉 Síguenos en Facebook aquí: ${CONFIG.facebookUrl}`;
-      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-    }
-
-    // Compartir la página principal por WhatsApp
-    function sharePageOnWhatsApp() {
-      const message = `📖 Te recomiendo seguir la página *${CONFIG.pageName}* en Facebook. Comparten historias reales, reflexiones de fe y bendiciones todos los días (+39.000 seguidores) ✨\n\n👉 Mírala aquí: ${CONFIG.facebookUrl}`;
-      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-    }
-
-    // Previsualización instantánea con foto local usando FileReader
-    function handleLocalPhotoUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = document.getElementById('tono-preview-img');
-        const illustration = document.getElementById('tono-default-illustration');
-        const label = document.getElementById('photo-btn-label');
-        const resetBtn = document.getElementById('reset-photo-btn');
-
-        img.src = e.target.result;
-        img.classList.remove('hidden');
-        illustration.classList.add('opacity-0');
-        label.textContent = 'Cambiar foto';
-        resetBtn.classList.remove('hidden');
-
-        showToast('¡Foto cargada! Así luce en el marco dorado');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // Restablecer ilustración editorial por defecto
-    function resetPhotoPreview() {
-      const img = document.getElementById('tono-preview-img');
-      const illustration = document.getElementById('tono-default-illustration');
-      const label = document.getElementById('photo-btn-label');
-      const resetBtn = document.getElementById('reset-photo-btn');
-      const input = document.getElementById('photo-upload-input');
-
-      img.src = '';
-      img.classList.add('hidden');
-      illustration.classList.remove('opacity-0');
-      label.textContent = 'Probar con foto local';
-      resetBtn.classList.add('hidden');
-      if (input) input.value = '';
-    }
-
-    // Modal de lectura de historias
-    function openStoryModal(index) {
-      activeStoryIndex = index;
-      const story = STORIES[index];
-      document.getElementById('story-modal-badge').textContent = story.badge;
-      document.getElementById('story-modal-title').textContent = story.title;
-
-      const bodyEl = document.getElementById('story-modal-body');
-      bodyEl.innerHTML = story.paragraphs.map(p => `<p>${p}</p>`).join('');
-
-      document.getElementById('story-modal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeStoryModal() {
-      document.getElementById('story-modal').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function copyCurrentStory() {
-      const story = STORIES[activeStoryIndex];
-      const text = `*${story.title}*\n\n${story.paragraphs.join('\n\n')}\n\n— ${CONFIG.pageName}\nSíguenos en Facebook: ${CONFIG.facebookUrl}`;
-      copyTextSafely(text);
-      showToast('¡Historia copiada al portapapeles!');
-    }
-
-    // Modal de Alianzas / Publicidad
-    function openPartnerModal() {
-      document.getElementById('partner-modal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closePartnerModal() {
-      document.getElementById('partner-modal').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function handlePartnerSubmit(event) {
-      event.preventDefault();
-      const name = document.getElementById('partner-name').value.trim();
-      const contact = document.getElementById('partner-contact').value.trim();
-      const msg = document.getElementById('partner-message').value.trim();
-
-      const summary = `Hola Toño y sus Historias, me interesa pautar / hacer alianza.\n• Marca/Nombre: ${name}\n• Contacto: ${contact}\n• Detalle: ${msg}`;
-      copyTextSafely(summary);
-      closePartnerModal();
-      showToast('¡Mensaje copiado! Pégalo en el chat de Facebook');
-
-      setTimeout(() => {
-        window.open(CONFIG.facebookUrl, '_blank', 'noopener,noreferrer');
-      }, 900);
-    }
-
-    // Cerrar modales con la tecla Escape
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeStoryModal();
-        closePartnerModal();
-      }
-    });
-
-    // Animaciones suaves al hacer scroll con IntersectionObserver
-    function setupScrollReveal() {
-      const elements = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) {
-        elements.forEach(el => el.classList.add('visible'));
-        return;
-      }
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-      elements.forEach((el) => observer.observe(el));
-    }
-  </script>
 </body>
 </html>
